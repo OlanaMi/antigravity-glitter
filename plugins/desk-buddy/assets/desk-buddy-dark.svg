@@ -1,0 +1,368 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <style>
+    .typing-active { animation: typing-active 30s steps(1, end) infinite; }
+    .idle-pose     { animation: idle-pose 30s steps(1, end) infinite; }
+    .reach-pose    { animation: reach-pose 30s steps(1, end) infinite; }
+    .sip-pose      { animation: sip-pose 30s steps(1, end) infinite; }
+    .non-sip-head  { animation: non-sip 30s steps(1, end) infinite; }
+    .mug-on-desk   { animation: non-sip 30s steps(1, end) infinite; }
+    .desk-steam    { animation: non-sip 30s steps(1, end) infinite; }
+
+    .type-a        { animation: type-a 0.36s steps(1, end) infinite; }
+    .type-b        { animation: type-b 0.36s steps(1, end) infinite; }
+
+    .blink         { animation: blink 5.7s steps(1, end) infinite; }
+    .cursor        { animation: cursor-blink 1.1s steps(1, end) infinite; }
+    .code-a        { animation: code-a 11.1s steps(1, end) infinite; }
+    .code-b        { animation: code-b 11.1s steps(1, end) infinite; }
+    .code-c        { animation: code-c 11.1s steps(1, end) infinite; }
+    .glow-pulse    { animation: glow-pulse 11.1s steps(2, end) infinite; }
+
+    .steam-1       { animation: steam-rise 3.7s steps(4, end) infinite; }
+    .steam-2       { animation: steam-rise 4.3s steps(4, end) -1.9s infinite; }
+    .sip-steam     { animation: sip-steam 2.3s steps(3, end) infinite; }
+
+    .screen-code   { animation: screen-code-gate 115s steps(1, end) -96s infinite; }
+    .screen-flash  { animation: screen-flash-gate 115s steps(1, end) -96s infinite; }
+    .screen-hi     { animation: screen-hi-gate 115s steps(1, end) -96s infinite; }
+
+    @keyframes typing-active {
+      0%   { opacity: 1; }
+      22%  { opacity: 0; }
+      34%  { opacity: 1; }
+      52%  { opacity: 0; }
+      62%  { opacity: 1; }
+      74%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes idle-pose {
+      0%   { opacity: 0; }
+      22%  { opacity: 1; }
+      34%  { opacity: 0; }
+      52%  { opacity: 1; }
+      62%  { opacity: 0; }
+      74%  { opacity: 1; }
+      78%  { opacity: 0; }
+      94%  { opacity: 1; }
+      100% { opacity: 1; }
+    }
+    @keyframes reach-pose {
+      0%   { opacity: 0; }
+      78%  { opacity: 1; }
+      81%  { opacity: 0; }
+      91%  { opacity: 1; }
+      94%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes sip-pose {
+      0%   { opacity: 0; }
+      81%  { opacity: 1; }
+      91%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes non-sip {
+      0%   { opacity: 1; }
+      81%  { opacity: 0; }
+      91%  { opacity: 1; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes type-a {
+      0%   { opacity: 1; }
+      50%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes type-b {
+      0%   { opacity: 0; }
+      50%  { opacity: 1; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes blink {
+      0%     { opacity: 0; }
+      97.2%  { opacity: 1; }
+      99.8%  { opacity: 0; }
+      100%   { opacity: 0; }
+    }
+    @keyframes cursor-blink {
+      0%   { opacity: 1; }
+      50%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes code-a {
+      0%   { opacity: 0.9; }
+      35%  { opacity: 0.55; }
+      70%  { opacity: 0.9; }
+      100% { opacity: 0.9; }
+    }
+    @keyframes code-b {
+      0%   { opacity: 0.4; }
+      28%  { opacity: 0.9; }
+      62%  { opacity: 0.6; }
+      85%  { opacity: 0.95; }
+      100% { opacity: 0.4; }
+    }
+    @keyframes code-c {
+      0%   { opacity: 0.85; }
+      18%  { opacity: 0.35; }
+      50%  { opacity: 0.85; }
+      78%  { opacity: 0.5; }
+      100% { opacity: 0.85; }
+    }
+    @keyframes glow-pulse {
+      0%   { opacity: 1; }
+      50%  { opacity: 0.72; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes steam-rise {
+      0%   { transform: translateY(0px);  opacity: 0; }
+      25%  { transform: translateY(-1px); opacity: 0.75; }
+      50%  { transform: translateY(-2px); opacity: 0.55; }
+      75%  { transform: translateY(-3px); opacity: 0.25; }
+      100% { transform: translateY(-4px); opacity: 0; }
+    }
+    @keyframes sip-steam {
+      0%   { transform: translateY(0px);  opacity: 0.65; }
+      50%  { transform: translateY(-1px); opacity: 0.35; }
+      100% { transform: translateY(-2px); opacity: 0; }
+    }
+
+    @keyframes screen-code-gate {
+      0%     { opacity: 1; }
+      94%    { opacity: 0; }
+      99.2%  { opacity: 1; }
+      100%   { opacity: 1; }
+    }
+    @keyframes screen-flash-gate {
+      0%     { opacity: 0; }
+      94%    { opacity: 1; }
+      94.4%  { opacity: 0; }
+      100%   { opacity: 0; }
+    }
+    @keyframes screen-hi-gate {
+      0%     { opacity: 0; }
+      94.4%  { opacity: 1; }
+      99.2%  { opacity: 0; }
+      100%   { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .typing-active, .reach-pose, .sip-pose, .blink, .cursor, .steam-1, .steam-2, .sip-steam, .screen-flash, .screen-hi {
+        animation: none;
+        opacity: 0;
+      }
+      .idle-pose, .non-sip-head, .mug-on-desk, .desk-steam, .code-a, .code-b, .code-c, .glow-pulse, .screen-code {
+        animation: none;
+        opacity: 1;
+      }
+    }
+  </style>
+
+  <svg x="100%" y="100%" width="1" height="1" overflow="visible">
+    <svg x="-200" y="-264" width="176" height="144" viewBox="0 0 44 36" shape-rendering="crispEdges">
+
+      <!-- Ambient stepped monitor glow (no blur filter) -->
+      <g class="glow-pulse">
+        <rect x="6" y="9" width="22" height="15" fill="#7aa2f7" fill-opacity="0.06"/>
+        <rect x="9" y="10" width="16" height="13" fill="#7aa2f7" fill-opacity="0.08"/>
+        <rect x="13" y="12" width="10" height="9" fill="#89b4fa" fill-opacity="0.08"/>
+        <rect x="14" y="23" width="10" height="1" fill="#89b4fa" fill-opacity="0.14"/>
+      </g>
+
+      <!-- Floor contact shadow -->
+      <rect x="3" y="34" width="38" height="1" fill="#07080a" fill-opacity="0.55"/>
+
+      <!-- Desk legs & crossbar (behind character and chair) -->
+      <rect x="4" y="26" width="2" height="8" fill="#2c2420"/>
+      <rect x="4" y="26" width="1" height="8" fill="#3a2f29"/>
+      <rect x="38" y="26" width="2" height="8" fill="#2c2420"/>
+      <rect x="39" y="26" width="1" height="8" fill="#231c19"/>
+      <rect x="6" y="29" width="32" height="1" fill="#2a221e"/>
+
+      <!-- Desk chair (behind character) -->
+      <rect x="34" y="18" width="2" height="8" fill="#2d3340"/>
+      <rect x="33" y="19" width="1" height="7" fill="#3a4254"/>
+      <rect x="34" y="18" width="1" height="1" fill="#465066"/>
+      <rect x="28" y="26" width="8" height="1" fill="#3a4254"/>
+      <rect x="28" y="27" width="8" height="1" fill="#262b36"/>
+      <rect x="31" y="28" width="2" height="4" fill="#232833"/>
+      <rect x="28" y="32" width="8" height="1" fill="#2d3340"/>
+      <rect x="28" y="33" width="1" height="1" fill="#4b556a"/>
+      <rect x="31" y="33" width="2" height="1" fill="#4b556a"/>
+      <rect x="35" y="33" width="1" height="1" fill="#4b556a"/>
+
+      <!-- Seated character legs & shoes (tucked under tabletop) -->
+      <rect x="24" y="26" width="8" height="2" fill="#252a36"/>
+      <rect x="25" y="26" width="6" height="1" fill="#303747"/>
+      <rect x="24" y="28" width="2" height="4" fill="#252a36"/>
+      <rect x="24" y="28" width="1" height="4" fill="#303747"/>
+      <rect x="23" y="32" width="3" height="1" fill="#525c73"/>
+      <rect x="23" y="33" width="3" height="1" fill="#c9d4ea"/>
+
+      <!-- Desk tabletop -->
+      <rect x="2" y="24" width="40" height="1" fill="#5c4637"/>
+      <rect x="2" y="24" width="40" height="1" fill="#7a5e4a" fill-opacity="0.45"/>
+      <rect x="2" y="25" width="40" height="1" fill="#3e2f26"/>
+      <rect x="14" y="24" width="9" height="1" fill="#7aa2f7" fill-opacity="0.16"/>
+
+      <!-- Tiny potted sprout on left of desk -->
+      <rect x="2" y="19" width="1" height="1" fill="#8bd5a0"/>
+      <rect x="4" y="19" width="1" height="1" fill="#74c28c"/>
+      <rect x="3" y="20" width="1" height="1" fill="#5ea878"/>
+      <rect x="2" y="21" width="3" height="1" fill="#b86b4b"/>
+      <rect x="2" y="22" width="3" height="2" fill="#9a5539"/>
+      <rect x="2" y="22" width="1" height="2" fill="#b86b4b"/>
+
+      <!-- Desktop monitor -->
+      <rect x="5" y="11" width="10" height="9" fill="#252b36"/>
+      <rect x="6" y="11" width="9" height="1" fill="#394254"/>
+      <rect x="7" y="12" width="7" height="7" fill="#182233"/>
+      <rect x="13" y="19" width="1" height="1" fill="#8bd5a0"/>
+      <rect x="8" y="20" width="2" height="2" fill="#2f3645"/>
+      <rect x="7" y="22" width="4" height="1" fill="#394254"/>
+      <rect x="6" y="23" width="6" height="1" fill="#252b36"/>
+
+      <!-- Animated screen code lines & blinking cursor -->
+      <g class="screen-code">
+        <rect class="code-a" x="8" y="13" width="4" height="1" fill="#7aa2f7"/>
+        <rect class="code-b" x="8" y="15" width="5" height="1" fill="#8bd5a0"/>
+        <rect class="code-c" x="8" y="17" width="3" height="1" fill="#e5c07b"/>
+        <rect class="cursor" x="12" y="17" width="1" height="1" fill="#e4e7ee"/>
+      </g>
+
+      <!-- Rare HI! screen takeover transition flash & bitmap -->
+      <g class="screen-flash">
+        <rect x="7" y="12" width="7" height="7" fill="#89b4fa"/>
+      </g>
+      <g class="screen-hi">
+        <rect x="7" y="12" width="7" height="7" fill="#101a2e"/>
+        <!-- H -->
+        <rect x="7" y="13" width="1" height="5" fill="#e5c07b"/>
+        <rect x="8" y="15" width="1" height="1" fill="#e5c07b"/>
+        <rect x="9" y="13" width="1" height="5" fill="#e5c07b"/>
+        <!-- I -->
+        <rect x="11" y="13" width="1" height="5" fill="#e5c07b"/>
+        <!-- ! -->
+        <rect x="13" y="13" width="1" height="3" fill="#e5c07b"/>
+        <rect x="13" y="17" width="1" height="1" fill="#e5c07b"/>
+      </g>
+
+      <!-- Keyboard -->
+      <rect x="15" y="23" width="6" height="1" fill="#394254"/>
+      <rect x="16" y="23" width="1" height="1" fill="#63708a"/>
+      <rect x="18" y="23" width="1" height="1" fill="#63708a"/>
+      <rect x="19" y="23" width="1" height="1" fill="#63708a"/>
+
+      <!-- Character torso (cozy indigo hoodie) -->
+      <rect x="26" y="17" width="6" height="7" fill="#465780"/>
+      <rect x="26" y="17" width="2" height="7" fill="#556999"/>
+      <rect x="28" y="17" width="1" height="3" fill="#7a8fc0"/>
+      <rect x="26" y="23" width="6" height="1" fill="#364363"/>
+      <!-- Hoodie hood folded behind neck -->
+      <rect x="31" y="16" width="2" height="3" fill="#3a496e"/>
+      <rect x="31" y="16" width="1" height="1" fill="#556999"/>
+
+      <!-- POSE: Typing (arms & alternating hands behind desk mug) -->
+      <g class="typing-active">
+        <g class="type-a">
+          <rect x="21" y="20" width="5" height="2" fill="#465780"/>
+          <rect x="20" y="21" width="1" height="1" fill="#e2b99b"/>
+          <rect x="18" y="22" width="1" height="1" fill="#e2b99b"/>
+          <rect x="19" y="21" width="2" height="1" fill="#556999"/>
+          <rect x="17" y="23" width="1" height="1" fill="#89b4fa"/>
+        </g>
+        <g class="type-b">
+          <rect x="21" y="20" width="5" height="2" fill="#465780"/>
+          <rect x="21" y="20" width="4" height="1" fill="#556999"/>
+          <rect x="17" y="21" width="1" height="1" fill="#e2b99b"/>
+          <rect x="19" y="22" width="1" height="1" fill="#e2b99b"/>
+          <rect x="19" y="23" width="1" height="1" fill="#89b4fa"/>
+        </g>
+      </g>
+
+      <!-- POSE: Idle (relaxed forearm resting on edge) -->
+      <g class="idle-pose">
+        <rect x="25" y="20" width="3" height="2" fill="#556999"/>
+        <rect x="24" y="22" width="2" height="1" fill="#e2b99b"/>
+        <rect x="26" y="21" width="2" height="2" fill="#465780"/>
+      </g>
+
+      <!-- POSE: Reaching for mug handle -->
+      <g class="reach-pose">
+        <rect x="25" y="20" width="3" height="2" fill="#556999"/>
+        <rect x="24" y="21" width="1" height="1" fill="#556999"/>
+        <rect x="24" y="22" width="1" height="1" fill="#e2b99b"/>
+      </g>
+
+      <!-- Ceramic mug on desk (hidden strictly during sip-pose) -->
+      <g class="mug-on-desk">
+        <rect x="21" y="21" width="3" height="3" fill="#c97452"/>
+        <rect x="21" y="21" width="1" height="3" fill="#e08c69"/>
+        <rect x="22" y="21" width="1" height="1" fill="#5c3626"/>
+        <rect x="24" y="22" width="1" height="1" fill="#c97452"/>
+      </g>
+
+      <!-- Steam wisps above desk mug (hidden during sip-pose) -->
+      <g class="desk-steam">
+        <rect class="steam-1" x="21" y="19" width="1" height="1" fill="#e4e7ee"/>
+        <rect class="steam-2" x="23" y="18" width="1" height="1" fill="#c9d4ea"/>
+      </g>
+
+      <!-- HEAD: Normal (typing, idle, reach) with independent blink -->
+      <g class="non-sip-head">
+        <!-- Beanie & hair -->
+        <rect x="26" y="8" width="5" height="1" fill="#c97452"/>
+        <rect x="25" y="9" width="7" height="1" fill="#b36142"/>
+        <rect x="25" y="10" width="7" height="1" fill="#c97452"/>
+        <rect x="25" y="11" width="7" height="1" fill="#9a5035"/>
+        <rect x="31" y="12" width="1" height="3" fill="#3a2c24"/>
+        <!-- Face -->
+        <rect x="25" y="12" width="6" height="4" fill="#e2b99b"/>
+        <rect x="25" y="12" width="1" height="4" fill="#ecc9ad"/>
+        <rect x="26" y="16" width="4" height="1" fill="#cc9f80"/>
+        <!-- Glasses tint & crisp eyes -->
+        <rect x="25" y="13" width="2" height="1" fill="#7aa2f7" fill-opacity="0.22"/>
+        <rect x="28" y="13" width="2" height="1" fill="#7aa2f7" fill-opacity="0.22"/>
+        <rect x="26" y="13" width="1" height="2" fill="#1d222b"/>
+        <rect x="28" y="13" width="1" height="2" fill="#1d222b"/>
+        <rect x="27" y="13" width="1" height="1" fill="#4f5b73"/>
+        <rect x="26" y="15" width="1" height="1" fill="#b37b63"/>
+        <!-- Independent eye blink overlay -->
+        <g class="blink">
+          <rect x="26" y="13" width="1" height="1" fill="#e2b99b"/>
+          <rect x="28" y="13" width="1" height="1" fill="#e2b99b"/>
+          <rect x="26" y="14" width="1" height="1" fill="#3a2c24"/>
+          <rect x="28" y="14" width="1" height="1" fill="#3a2c24"/>
+        </g>
+      </g>
+
+      <!-- POSE: Sipping (head tilted back, closed happy eyes, raised mug) -->
+      <g class="sip-pose">
+        <!-- Tilted beanie & hair -->
+        <rect x="27" y="8" width="5" height="1" fill="#c97452"/>
+        <rect x="26" y="9" width="7" height="1" fill="#b36142"/>
+        <rect x="26" y="10" width="7" height="1" fill="#c97452"/>
+        <rect x="26" y="11" width="7" height="1" fill="#9a5035"/>
+        <rect x="32" y="12" width="1" height="3" fill="#3a2c24"/>
+        <!-- Tilted face -->
+        <rect x="26" y="12" width="6" height="4" fill="#e2b99b"/>
+        <rect x="27" y="16" width="4" height="1" fill="#cc9f80"/>
+        <!-- Happy closed eyes -->
+        <rect x="27" y="13" width="1" height="1" fill="#3a2c24"/>
+        <rect x="29" y="13" width="1" height="1" fill="#3a2c24"/>
+        <!-- Bent arm raising mug -->
+        <rect x="26" y="18" width="2" height="3" fill="#556999"/>
+        <rect x="25" y="16" width="2" height="3" fill="#465780"/>
+        <rect x="24" y="15" width="2" height="2" fill="#e2b99b"/>
+        <!-- Raised mug at x=22..24, y=14..16 touching mouth -->
+        <rect x="22" y="14" width="3" height="3" fill="#c97452"/>
+        <rect x="22" y="14" width="1" height="3" fill="#e08c69"/>
+        <rect x="25" y="15" width="1" height="1" fill="#c97452"/>
+        <!-- Subtle steam above raised mug -->
+        <rect class="sip-steam" x="23" y="12" width="1" height="1" fill="#e4e7ee"/>
+      </g>
+
+    </svg>
+  </svg>
+</svg>

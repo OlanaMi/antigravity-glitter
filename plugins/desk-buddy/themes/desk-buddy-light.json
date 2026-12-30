@@ -1,0 +1,52 @@
+{
+  "id": "desk-buddy-light",
+  "label": "Desk Buddy",
+  "mode": "light",
+  "seeds": {
+    "background": "#f7f7f5",
+    "foreground": "#1e222a",
+    "primary": "#2f5fd0",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#2c374b",
+    "sidebar": "#efefe9",
+    "card": "#ffffff",
+    "homeGlow": "#2f5fd010",
+    "border": "#1e222a18",
+    "cardBorder": "#1e222a22",
+    "link": "#2454c4",
+    "success": "#1f7a4c",
+    "warning": "#9a6700",
+    "error": "#c93756",
+    "sidebarStrong": "#e5e5dd",
+    "cardStrong": "#ffffff",
+    "borderStrong": "#1e222a33",
+    "cardBorderStrong": "#1e222a40"
+  },
+  "syntax": {
+    "comment": "#687285",
+    "punctuation": "#5c667a",
+    "property": "#0f6d8c",
+    "deleted": "#c93756",
+    "inserted": "#1f7a4c",
+    "tag": "#c93756",
+    "constant": "#b45309",
+    "number": "#b45309",
+    "string": "#1f7a4c",
+    "attrName": "#8a5a00",
+    "builtin": "#b83254",
+    "operator": "#0e7490",
+    "variable": "#1e222a",
+    "attrValue": "#1f7a4c",
+    "keyword": "#6d3ec4",
+    "function": "#2454c4",
+    "className": "#8a5a00",
+    "regex": "#0f766e"
+  },
+  "wallpapers": {
+    "chat": {
+      "src": "assets/desk-buddy-light.svg",
+      "rendering": "pixelated",
+      "opacity": 0.78
+    }
+  }
+}

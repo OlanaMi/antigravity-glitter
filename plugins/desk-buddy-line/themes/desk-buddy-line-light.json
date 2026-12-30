@@ -1,0 +1,52 @@
+{
+  "id": "desk-buddy-line-light",
+  "label": "Desk Buddy (Line Art)",
+  "mode": "light",
+  "seeds": {
+    "background": "#f8f7f4",
+    "foreground": "#1d2026",
+    "primary": "#2b59c3",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#2a3444",
+    "sidebar": "#efeee9",
+    "card": "#ffffff",
+    "homeGlow": "#2b59c310",
+    "border": "#1d202618",
+    "cardBorder": "#1d202622",
+    "link": "#224eb5",
+    "success": "#1e7648",
+    "warning": "#946200",
+    "error": "#c43554",
+    "sidebarStrong": "#e6e5de",
+    "cardStrong": "#ffffff",
+    "borderStrong": "#1d202633",
+    "cardBorderStrong": "#1d202640"
+  },
+  "syntax": {
+    "comment": "#687285",
+    "punctuation": "#5c6578",
+    "property": "#0f6c8a",
+    "deleted": "#c43554",
+    "inserted": "#1e7648",
+    "tag": "#c43554",
+    "constant": "#b05109",
+    "number": "#b05109",
+    "string": "#1e7648",
+    "attrName": "#885800",
+    "builtin": "#b53052",
+    "operator": "#0e728e",
+    "variable": "#1d2026",
+    "attrValue": "#1e7648",
+    "keyword": "#6a3cc0",
+    "function": "#224eb5",
+    "className": "#885800",
+    "regex": "#0e746c"
+  },
+  "wallpapers": {
+    "chat": {
+      "src": "assets/desk-buddy-line-light.svg",
+      "rendering": "auto",
+      "opacity": 0.8
+    }
+  }
+}

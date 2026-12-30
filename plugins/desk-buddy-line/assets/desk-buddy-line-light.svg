@@ -1,0 +1,401 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <style>
+    .ink        { stroke: #2b313d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .ink-bg     { stroke: #2b313d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: #f8f7f4; }
+    .ink-mid    { stroke: #7c8596; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .ink-mid-bg { stroke: #7c8596; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: #f8f7f4; }
+    .ink-fine   { stroke: #7c8596; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+    /* Complementary gates on 32s master cycle */
+    .typing-arms     { animation: typing-gate 32s steps(1, end) infinite; }
+    .idle-sip-arm    { animation: idle-sip-gate 32s steps(1, end) infinite; }
+    .mug-on-desk     { animation: mug-desk-gate 32s steps(1, end) infinite; }
+    .desk-steam-gate { animation: mug-desk-gate 32s steps(1, end) infinite; }
+    .mug-in-hand     { animation: mug-hand-gate 32s steps(1, end) infinite; }
+    .eyes-open       { animation: eyes-open-gate 32s steps(1, end) infinite; }
+    .eyes-happy      { animation: eyes-happy-gate 32s steps(1, end) infinite; }
+
+    /* Smooth 3-joint kinematic sipping rig */
+    .arm-shoulder {
+      transform-box: view-box;
+      transform-origin: 136px 76px;
+      animation: shoulder-rot 32s ease-in-out infinite;
+    }
+    .arm-elbow {
+      transform-box: view-box;
+      transform-origin: 129px 94px;
+      animation: elbow-rot 32s ease-in-out infinite;
+    }
+    .mug-wrist {
+      transform-box: view-box;
+      transform-origin: 118px 99px;
+      animation: wrist-rot 32s ease-in-out infinite;
+    }
+    .head-rig {
+      transform-box: view-box;
+      transform-origin: 132px 66px;
+      animation: head-tilt 32s ease-in-out infinite;
+    }
+
+    /* Rhythmic typing micro-oscillation */
+    .type-hand-l {
+      transform-box: view-box;
+      transform-origin: 132px 76px;
+      animation: type-l 0.34s ease-in-out infinite;
+    }
+    .type-hand-r {
+      transform-box: view-box;
+      transform-origin: 136px 76px;
+      animation: type-r 0.34s ease-in-out -0.17s infinite;
+    }
+    .key-tick-l { animation: key-tick 0.34s ease-out infinite; }
+    .key-tick-r { animation: key-tick 0.34s ease-out -0.17s infinite; }
+
+    /* Independent coprime secondary loops */
+    .eye-blink {
+      transform-box: view-box;
+      transform-origin: 124px 56px;
+      animation: blink-anim 5.7s ease-in-out infinite;
+    }
+    .cursor      { animation: cursor-blink 1.1s steps(1, end) infinite; }
+    .glow-cone   { animation: glow-pulse 11.1s ease-in-out infinite; }
+    .code-line-1 { animation: code-fade-a 11.1s ease-in-out infinite; }
+    .code-line-2 { animation: code-fade-b 11.1s ease-in-out infinite; }
+    .code-line-3 { animation: code-fade-c 11.1s ease-in-out infinite; }
+    .steam-1     { animation: steam-drift 3.9s ease-in-out infinite; }
+    .steam-2     { animation: steam-drift 4.7s ease-in-out -2.1s infinite; }
+    .sip-steam   { animation: sip-steam-drift 2.6s ease-in-out infinite; }
+
+    /* Rare HI! screen takeover (115s cycle, phase-shifted -96s -> first fires ~12s after open) */
+    .screen-code    { animation: screen-code-gate 115s steps(1, end) -96s infinite; }
+    .screen-hi-bg   { animation: screen-hi-bg-anim 115s ease-in-out -96s infinite; }
+    .screen-hi-text {
+      transform-box: view-box;
+      transform-origin: 57px 67px;
+      animation: screen-hi-pop 115s ease-out -96s infinite;
+    }
+
+    @keyframes typing-gate {
+      0%   { opacity: 1; }
+      22%  { opacity: 0; }
+      34%  { opacity: 1; }
+      52%  { opacity: 0; }
+      60%  { opacity: 1; }
+      71%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes idle-sip-gate {
+      0%   { opacity: 0; }
+      22%  { opacity: 1; }
+      34%  { opacity: 0; }
+      52%  { opacity: 1; }
+      60%  { opacity: 0; }
+      71%  { opacity: 1; }
+      100% { opacity: 1; }
+    }
+    @keyframes mug-desk-gate {
+      0%   { opacity: 1; }
+      76%  { opacity: 0; }
+      91%  { opacity: 1; }
+      100% { opacity: 1; }
+    }
+    @keyframes mug-hand-gate {
+      0%   { opacity: 0; }
+      76%  { opacity: 1; }
+      91%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes eyes-open-gate {
+      0%   { opacity: 1; }
+      79%  { opacity: 0; }
+      88%  { opacity: 1; }
+      100% { opacity: 1; }
+    }
+    @keyframes eyes-happy-gate {
+      0%   { opacity: 0; }
+      79%  { opacity: 1; }
+      88%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes shoulder-rot {
+      0%, 73%   { transform: rotate(-10deg); }
+      76%       { transform: rotate(0deg); }
+      80%, 87%  { transform: rotate(46deg); }
+      91%       { transform: rotate(0deg); }
+      94%, 100% { transform: rotate(-10deg); }
+    }
+    @keyframes elbow-rot {
+      0%, 73%   { transform: rotate(-14deg); }
+      76%       { transform: rotate(0deg); }
+      80%, 87%  { transform: rotate(72deg); }
+      91%       { transform: rotate(0deg); }
+      94%, 100% { transform: rotate(-14deg); }
+    }
+    @keyframes wrist-rot {
+      0%, 76%       { transform: rotate(0deg); }
+      78%           { transform: rotate(-54deg); }
+      80%           { transform: rotate(-96deg); }
+      82.5%, 85.5%  { transform: rotate(-90deg); }
+      87%           { transform: rotate(-96deg); }
+      89%           { transform: rotate(-54deg); }
+      91%, 100%     { transform: rotate(0deg); }
+    }
+    @keyframes head-tilt {
+      0%, 78.5%  { transform: rotate(0deg); }
+      81%, 86.5% { transform: rotate(4deg); }
+      89.5%, 100%{ transform: rotate(0deg); }
+    }
+
+    @keyframes type-l {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      50%      { transform: translate(-1px, 2px) rotate(-1.6deg); }
+    }
+    @keyframes type-r {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      50%      { transform: translate(1px, 2px) rotate(-1.4deg); }
+    }
+    @keyframes key-tick {
+      0%   { opacity: 0.65; transform: translateY(0px); }
+      60%  { opacity: 0.25; transform: translateY(-2.5px); }
+      100% { opacity: 0; transform: translateY(-4px); }
+    }
+
+    @keyframes blink-anim {
+      0%, 95.5%, 100% { transform: scaleY(1); }
+      97.5%           { transform: scaleY(0.1); }
+    }
+    @keyframes cursor-blink {
+      0%   { opacity: 1; }
+      50%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes glow-pulse {
+      0%, 100% { opacity: 0.85; }
+      50%      { opacity: 0.5; }
+    }
+    @keyframes code-fade-a {
+      0%, 100% { opacity: 0.85; }
+      40%      { opacity: 0.45; }
+      75%      { opacity: 0.9; }
+    }
+    @keyframes code-fade-b {
+      0%, 100% { opacity: 0.45; }
+      30%      { opacity: 0.9; }
+      65%      { opacity: 0.55; }
+    }
+    @keyframes code-fade-c {
+      0%, 100% { opacity: 0.75; }
+      25%      { opacity: 0.35; }
+      55%      { opacity: 0.85; }
+      85%      { opacity: 0.5; }
+    }
+    @keyframes steam-drift {
+      0%   { transform: translateY(2px); opacity: 0; }
+      28%  { opacity: 0.55; }
+      72%  { opacity: 0.28; }
+      100% { transform: translateY(-8px); opacity: 0; }
+    }
+    @keyframes sip-steam-drift {
+      0%   { transform: translateY(1px); opacity: 0; }
+      35%  { opacity: 0.5; }
+      100% { transform: translateY(-5px); opacity: 0; }
+    }
+
+    @keyframes screen-code-gate {
+      0%     { opacity: 1; }
+      94%    { opacity: 0; }
+      99.2%  { opacity: 1; }
+      100%   { opacity: 1; }
+    }
+    @keyframes screen-hi-bg-anim {
+      0%, 93.8%   { opacity: 0; }
+      94.3%, 98.8%{ opacity: 1; }
+      99.3%, 100% { opacity: 0; }
+    }
+    @keyframes screen-hi-pop {
+      0%, 94%     { opacity: 0; transform: scale(0.78); }
+      94.5%       { opacity: 1; transform: scale(1.06); }
+      94.9%, 98.6%{ opacity: 1; transform: scale(1); }
+      99.2%, 100% { opacity: 0; transform: scale(0.86); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .typing-arms, .mug-in-hand, .eyes-happy, .cursor, .steam-1, .steam-2, .sip-steam, .key-tick-l, .key-tick-r, .screen-hi-bg, .screen-hi-text {
+        animation: none;
+        opacity: 0;
+      }
+      .idle-sip-arm, .mug-on-desk, .desk-steam-gate, .eyes-open, .glow-cone, .code-line-1, .code-line-2, .code-line-3, .screen-code {
+        animation: none;
+        opacity: 1;
+      }
+      .arm-shoulder { animation: none; transform: rotate(-10deg); }
+      .arm-elbow    { animation: none; transform: rotate(-14deg); }
+      .mug-wrist    { animation: none; transform: rotate(0deg); }
+      .head-rig     { animation: none; transform: rotate(0deg); }
+      .eye-blink    { animation: none; transform: scaleY(1); }
+    }
+  </style>
+
+  <svg x="100%" y="100%" width="1" height="1" overflow="visible">
+    <svg x="-224" y="-276" width="200" height="160" viewBox="0 0 200 160">
+
+      <!-- Subtle screen glow cone -->
+      <polygon class="glow-cone" points="76,48 134,36 144,106 76,92" fill="#2b59c3" fill-opacity="0.045"/>
+
+      <!-- Floor hairline -->
+      <line x1="10" y1="148" x2="190" y2="148" stroke="#7c8596" stroke-opacity="0.38" stroke-width="1.2" stroke-linecap="round"/>
+
+      <!-- Desk legs -->
+      <line class="ink-mid" x1="24" y1="111" x2="21" y2="148"/>
+      <line class="ink-mid" x1="176" y1="111" x2="179" y2="148"/>
+      <line stroke="#7c8596" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round" x1="23" y1="130" x2="177" y2="130"/>
+
+      <!-- Minimalist ergonomic chair -->
+      <g>
+        <path class="ink-mid" d="M 152 72 C 161 76, 163 92, 158 109"/>
+        <path stroke="#7c8596" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round" fill="none" d="M 150 75 C 157 79, 158 92, 154 107"/>
+        <path class="ink-mid-bg" d="M 129 113 L 157 113 C 160 113, 160 117, 157 117 L 129 117 Z"/>
+        <line class="ink-mid" x1="143" y1="117" x2="143" y2="140"/>
+        <path class="ink-mid" d="M 143 139 L 129 145 M 143 139 L 143 145 M 143 139 L 158 145"/>
+        <circle class="ink-mid-bg" cx="129" cy="146.2" r="2"/>
+        <circle class="ink-mid-bg" cx="143" cy="146.2" r="2"/>
+        <circle class="ink-mid-bg" cx="158" cy="146.2" r="2"/>
+      </g>
+
+      <!-- Seated character legs & shoes -->
+      <g>
+        <path class="ink-bg" d="M 146 108 L 121 108 C 117 108, 115 111, 115 115 L 115 142 L 123 142 L 123 118 L 144 118"/>
+        <path class="ink-bg" d="M 123 142 L 114 142 C 110 142, 108 145, 108 147 L 124 147 Z"/>
+        <line class="ink-fine" x1="110" y1="145" x2="122" y2="145"/>
+      </g>
+
+      <!-- Desk tabletop -->
+      <rect x="14" y="106" width="172" height="5" rx="2" fill="#f8f7f4" stroke="#2b313d" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="78" y1="106" x2="112" y2="106" stroke="#2b59c3" stroke-opacity="0.32" stroke-width="1.6" stroke-linecap="round"/>
+
+      <!-- Small desk plant on left -->
+      <g>
+        <path stroke="#2f7d53" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M 26 95 C 24 89, 20 86, 18 87 C 19 91, 22 94, 26 95"/>
+        <path stroke="#2f7d53" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M 27 95 C 28 87, 32 83, 35 84 C 34 89, 31 93, 27 95"/>
+        <path stroke="#2f7d53" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M 26.5 95 C 26 89, 26 84, 27 81"/>
+        <path fill="#2f7d53" fill-opacity="0.1" stroke="#2b313d" stroke-width="1.6" stroke-linejoin="round" d="M 20 96 L 33 96 L 31 106 L 22 106 Z"/>
+        <line class="ink" x1="19" y1="96" x2="34" y2="96"/>
+      </g>
+
+      <!-- Sleek minimalist monitor -->
+      <g>
+        <path class="ink-bg" d="M 54 90 C 54 97, 50 102, 46 104"/>
+        <line class="ink" x1="40" y1="105" x2="62" y2="105"/>
+        <rect x="36" y="46" width="42" height="44" rx="4" fill="#f8f7f4" stroke="#2b313d" stroke-width="2"/>
+        <rect x="40" y="50" width="34" height="34" rx="2" fill="#2b59c3" fill-opacity="0.06" stroke="#7c8596" stroke-width="1.2"/>
+        <g class="screen-code">
+          <line class="code-line-1" x1="45" y1="57" x2="62" y2="57" stroke="#2b59c3" stroke-width="1.5" stroke-linecap="round"/>
+          <line class="code-line-2" x1="45" y1="63" x2="68" y2="63" stroke="#2f7d53" stroke-width="1.5" stroke-linecap="round"/>
+          <line class="code-line-3" x1="45" y1="69" x2="57" y2="69" stroke="#b05109" stroke-width="1.5" stroke-linecap="round"/>
+          <line class="code-line-1" x1="45" y1="75" x2="53" y2="75" stroke="#2b313d" stroke-width="1.5" stroke-linecap="round"/>
+          <line class="cursor" x1="57" y1="75" x2="60" y2="75" stroke="#2b313d" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <rect class="screen-hi-bg" x="40" y="50" width="34" height="34" rx="2" fill="#2b59c3" fill-opacity="0.14" stroke="#2b59c3" stroke-width="1.2"/>
+        <g class="screen-hi-text" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 47 61 L 47 73 M 47 67 L 54 67 M 54 61 L 54 73"/>
+          <path d="M 59 61 L 59 73 M 57.5 61 L 60.5 61 M 57.5 73 L 60.5 73"/>
+          <path d="M 65.5 61 L 65.5 69.2"/>
+          <circle cx="65.5" cy="73" r="1.2" stroke="none" fill="#2b59c3"/>
+        </g>
+        <circle cx="71" cy="87" r="1" fill="#2f7d53"/>
+      </g>
+
+      <!-- Low-profile angled keyboard -->
+      <path class="ink-bg" d="M 76 106 L 80 102 L 103 102 L 104 106 Z"/>
+      <line stroke="#2b59c3" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round" x1="82" y1="104" x2="99" y2="104"/>
+
+      <!-- Character torso -->
+      <g>
+        <path fill="#2b59c3" fill-opacity="0.07" stroke="none" d="M 129 73 C 128 84, 127 96, 127 106 L 148 106 C 149 93, 148 81, 143 72 C 139 69, 132 69, 129 73 Z"/>
+        <path class="ink" d="M 129 73 C 128 84, 127 96, 127 106 L 148 106 C 149 93, 148 81, 143 72 C 139 69, 132 69, 129 73 Z"/>
+        <path class="ink-mid" d="M 139 70 C 144 68, 148 70, 149 75 C 147 77, 144 76, 142 74"/>
+        <path class="ink-fine" d="M 130 76 L 130 84"/>
+      </g>
+
+      <!-- Head rig -->
+      <g class="head-rig">
+        <path class="ink-bg" d="M 129 66 L 129 72 L 136 72 L 136 66"/>
+        <circle cx="130" cy="56" r="12" fill="#f8f7f4" stroke="#2b313d" stroke-width="2"/>
+        <path class="ink-bg" d="M 139 55 C 142 55, 142 60, 139 60"/>
+        <path fill="#f8f7f4" stroke="#2b313d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M 119 52 C 117 44, 125 39, 134 40 C 142 41, 145 48, 142 55 C 139 50, 134 47, 128 48 C 124 49, 121 51, 119 52 Z"/>
+        <path class="ink-fine" d="M 124 42 C 127 40, 131 39, 133 41"/>
+
+        <circle cx="122" cy="56" r="3.4" fill="#2b59c3" fill-opacity="0.06" stroke="#7c8596" stroke-width="1.2"/>
+        <circle cx="129.5" cy="56" r="3.4" fill="#2b59c3" fill-opacity="0.06" stroke="#7c8596" stroke-width="1.2"/>
+        <line class="ink-fine" x1="125.4" y1="56" x2="126.1" y2="56"/>
+        <line class="ink-fine" x1="132.9" y1="56" x2="139" y2="55.5"/>
+
+        <g class="eyes-open">
+          <g class="eye-blink">
+            <circle cx="121.6" cy="56" r="1.2" fill="#2b313d"/>
+            <circle cx="129.1" cy="56" r="1.2" fill="#2b313d"/>
+          </g>
+        </g>
+
+        <g class="eyes-happy">
+          <path d="M 120.2 56.2 Q 121.8 54.6 123.4 56.2" stroke="#2b313d" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          <path d="M 127.7 56.2 Q 129.3 54.6 130.9 56.2" stroke="#2b313d" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <path class="ink-fine" d="M 119 63.5 Q 121 64.5 123 63.2"/>
+      </g>
+
+      <!-- TYPING ARMS -->
+      <g class="typing-arms">
+        <g class="type-hand-l">
+          <path class="ink" d="M 132 76 L 122 93 L 97 100"/>
+          <circle cx="96" cy="100.5" r="2.2" fill="#f8f7f4" stroke="#2b313d" stroke-width="1.7"/>
+        </g>
+        <g class="type-hand-r">
+          <path class="ink" d="M 136 76 L 124 94 L 87 100"/>
+          <circle cx="86" cy="100.5" r="2.2" fill="#f8f7f4" stroke="#2b313d" stroke-width="1.7"/>
+        </g>
+        <line class="key-tick-l" x1="86" y1="96" x2="85" y2="93" stroke="#2b59c3" stroke-width="1.1" stroke-linecap="round"/>
+        <line class="key-tick-r" x1="96" y1="96" x2="97" y2="93" stroke="#2b59c3" stroke-width="1.1" stroke-linecap="round"/>
+      </g>
+
+      <!-- Desk mug -->
+      <g class="mug-on-desk">
+        <path d="M 116 95 C 121 95, 121 103, 116 103" stroke="#c46845" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <rect x="104" y="92" width="12" height="14" rx="2" fill="#f8f7f4" stroke="#c46845" stroke-width="1.8"/>
+        <rect x="105" y="93" width="10" height="12" rx="1" fill="#c46845" fill-opacity="0.12"/>
+        <line x1="107" y1="95" x2="107" y2="102" stroke="#c46845" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+
+      <!-- Wavy Bezier steam curls above desk mug -->
+      <g class="desk-steam-gate">
+        <path class="steam-1" d="M 108 89 C 106 85, 110 82, 108 78" stroke="#7c8596" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        <path class="steam-2" d="M 112 88 C 114 84, 110 81, 112 77" stroke="#7c8596" stroke-opacity="0.52" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      </g>
+
+      <!-- IDLE + 3-JOINT KINEMATIC SIPPING ARM -->
+      <g class="idle-sip-arm">
+        <g class="arm-shoulder">
+          <path class="ink" style="stroke-width: 6" d="M 136 76 L 129 94"/>
+          <path stroke="#f8f7f4" stroke-width="3" stroke-linecap="round" fill="none" d="M 136 76 L 129 94"/>
+          <g class="arm-elbow">
+            <path class="ink" style="stroke-width: 5.6" d="M 129 94 L 118 99"/>
+            <path stroke="#f8f7f4" stroke-width="2.6" stroke-linecap="round" fill="none" d="M 129 94 L 118 99"/>
+            <circle cx="118" cy="99" r="2.3" fill="#f8f7f4" stroke="#2b313d" stroke-width="1.7"/>
+            <g class="mug-wrist">
+              <g class="mug-in-hand">
+                <path d="M 116 95 C 121 95, 121 103, 116 103" stroke="#c46845" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                <rect x="104" y="92" width="12" height="14" rx="2" fill="#f8f7f4" stroke="#c46845" stroke-width="1.8"/>
+                <rect x="105" y="93" width="10" height="12" rx="1" fill="#c46845" fill-opacity="0.16"/>
+                <line x1="107" y1="95" x2="107" y2="102" stroke="#c46845" stroke-opacity="0.5" stroke-width="1.2" stroke-linecap="round"/>
+                <path class="sip-steam" d="M 110 89 C 108 86, 112 83, 110 80" stroke="#7c8596" stroke-opacity="0.6" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+
+    </svg>
+  </svg>
+</svg>
